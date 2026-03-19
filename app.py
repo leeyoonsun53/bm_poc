@@ -76,17 +76,22 @@ def call_llm(messages: list, temperature=0.7) -> str:
 api_key = os.getenv("OPENAI_API_KEY", "")
 with st.sidebar:
     st.header("설정")
-    api_key_input = st.text_input("OpenAI API Key", value=api_key, type="password")
-    if api_key_input:
-        api_key = api_key_input
+
+    # API 키가 환경변수에 없을 때만 입력란 표시
+    if not api_key:
+        api_key_input = st.text_input("OpenAI API Key", type="password")
+        if api_key_input:
+            api_key = api_key_input
+    else:
+        st.success("API 키 설정 완료")
 
     st.divider()
     model = st.selectbox("모델 선택", ["gpt-4o", "gpt-4o-mini"], index=0)
     use_trend = st.checkbox("트렌드 검색 사용 (Tavily)", value=True)
 
     tavily_key = os.getenv("TAVILY_API_KEY", "")
-    if use_trend:
-        tavily_input = st.text_input("Tavily API Key", value=tavily_key, type="password")
+    if use_trend and not tavily_key:
+        tavily_input = st.text_input("Tavily API Key", type="password")
         if tavily_input:
             os.environ["TAVILY_API_KEY"] = tavily_input
 
