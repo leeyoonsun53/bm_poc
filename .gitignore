@@ -1,5 +1,7 @@
 .env
 config/.env
+config/
 __pycache__/
 *.pyc
 .streamlit/secrets.toml
+.claude/
